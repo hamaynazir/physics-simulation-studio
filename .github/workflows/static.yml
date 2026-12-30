@@ -1,15 +1,19 @@
-name: Deploy Physics Simulation Studio beta
+name: Deploy Electromagnetic Theory Lab
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   deploy:
     environment:
@@ -19,15 +23,25 @@ jobs:
     steps:
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Download and verify beta release
+      - name: Download and verify release
         run: |
-          curl --fail --location --retry 3 --output beta.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v0.1.0-beta/physics-simulation-studio-beta.zip
-          echo "48af17029ecafd683f348c63b33263b558533b8ccbc9ff49e42fc286a0df8c1c  beta.zip" | sha256sum --check
+          curl --fail --location --retry 3 --output release.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v1.0.0/electromagnetic-theory-lab-v1.0.0.zip
+          echo "43b51cf3435aab42f19239e5d8c6e97f117c8faa017ec8aad68fd66526d1d3e9  release.zip" | sha256sum --check
           mkdir -p site
-          unzip -q beta.zip -d site
+          unzip -q release.zip -d site
           test -f site/index.html
+          test -f site/gpu-pilot.html
+          test -f site/css/studio-interface.css
+          test ! -d site/vendor/pdfjs
+          grep -q '<title>Electromagnetic Theory Lab</title>' site/index.html
+          grep -q 'GPU field lab' site/gpu-pilot.html
+          grep -q 'Electromagnetic Theory Lab' site/gpu-pilot.html
           test "$(find site/assets/thumbs -name '*.png' | wc -l)" -eq 111
+          test "$(find site/assets/models -name '*.glb' | wc -l)" -eq 5
+          test "$(find site/assets/stage4/clips -name '*.mp4' | wc -l)" -eq 4
+          test "$(find site/assets/stage4/renders -name '*.png' | wc -l)" -eq 4
           test -z "$(find site -type f -iname '*.pdf' -print -quit)"
+          test -z "$(find site -type d -name tests -print -quit)"
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
