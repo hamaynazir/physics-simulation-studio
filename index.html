@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Theory Lab</title>
+<meta name="description" content="Electromagnetic Theory Lab: interactive simulations for Chapter 1 (Vector Analysis, 24 simulations), Chapter 2 (Electrostatics, 38 simulations), Chapter 3 (Electric Field in Matter, 20 simulations) and Chapter 4 (Magnetostatics, 29 simulations).">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3fa8'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%237dd3fc'/%3E%3Cpath d='M45 19l8-6' stroke='%237dd3fc' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/studio-editorial.css">
+<link rel="stylesheet" href="css/studio-stage3.css">
+<link rel="stylesheet" href="css/studio-stage4.css">
+<link rel="stylesheet" href="css/studio-interface.css">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to simulation workspace</a>
+<div class="studio-app" id="studioApp">
+
+  <header class="toolbar" id="toolbar" aria-label="Studio toolbar">
+    <div class="toolbar-main">
+      <button class="icon-btn tb-menu" id="menuBtn" type="button" aria-label="Show simulation library" aria-expanded="false" aria-controls="sidebar" title="Toggle simulation library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a class="brand" id="brandLink" href="#/chapters" aria-label="Electromagnetic Theory Lab, choose a chapter">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="12.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="22" r="3.4" fill="currentColor"/><path d="M30.8 13.2 36.5 8.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8.5 27.5c6.5 5.5 16.7 6.1 23.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Electromagnetic Theory</strong>
+          <span class="brand-sub">Lab</span>
+        </span>
+      </a>
+
+      <select id="chapterSelect" class="chapter-select" aria-label="Chapter" title="Choose chapter">
+        <option value="1">Ch 1 · Vector Analysis</option>
+        <option value="2">Ch 2 — Electrostatics</option>
+        <option value="3">Ch 3 · Electric Field in Matter</option>
+        <option value="4" selected>Ch 4 · Magnetostatics</option>
+      </select>
+
+      <div class="search-wrap" id="searchWrap" role="search">
+        <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input class="search-input" id="simSearch" type="search" placeholder="Search simulations…" autocomplete="off" spellcheck="false" aria-label="Search simulations" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults" aria-haspopup="listbox">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Simulation search results" hidden></div>
+      </div>
+
+      <nav class="toolbar-actions" aria-label="Simulation navigation">
+        <a class="tb-btn tb-home" id="homeBtn" href="#/gallery" title="Home · simulation library" aria-label="Home · simulation library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>
+          <span>Library</span>
+        </a>
+        <button class="tb-btn tb-nav" id="prevSim" type="button" title="Previous simulation" aria-label="Previous simulation" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+          <span>Prev</span>
+        </button>
+        <button class="tb-btn tb-nav" id="nextSim" type="button" title="Next simulation" aria-label="Next simulation" disabled>
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+        <button class="tb-btn tb-fs" id="globalFs" type="button" aria-label="Fullscreen studio" aria-pressed="false" title="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <span>Fullscreen</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="studio-shell" id="studioShell">
+    <aside class="sidebar" id="sidebar" aria-label="Simulation library by lecture section">
+      <div class="sidebar-head">
+        <div class="sidebar-head-text">
+          <a class="sidebar-chapters" href="#/chapters">All chapters</a>
+          <span class="side-kicker">Simulation library</span>
+          <span class="side-title" id="sideTitle">Chapter 4 · §§4.1–4.14</span>
+        </div>
+        <button class="icon-btn side-close" id="sidebarClose" type="button" aria-label="Collapse simulation library" title="Collapse library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 7-5 5 5 5"/><path d="M19 5v14"/></svg>
+        </button>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Lecture sections and simulations"></nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-foot-row">
+          <span id="sideFootCount">29 simulations · 14 sections</span>
+          <button type="button" class="link-btn" id="sideExpandAll" aria-expanded="false">Expand all</button>
+        </div>
+        <label class="quality-ctl" for="qualitySelect" title="Display resolution and 3-D preview profile only; physics, parameters and timing are unchanged">
+          <span>Display quality</span>
+          <select id="qualitySelect" aria-label="Display quality profile">
+            <option value="auto">Auto</option>
+            <option value="low">Low (1×)</option>
+            <option value="balanced">Balanced (1.5×)</option>
+            <option value="high">High (2×)</option>
+            <option value="cinematic">Cinematic (2× · 3-D)</option>
+          </select>
+        </label>
+        <a class="link-btn gpu-lab-link" href="gpu-pilot.html">Open GPU field lab (WebGPU pilot)</a>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script type="module" src="js/studio/studio.js"></script>
+</body>
+</html>

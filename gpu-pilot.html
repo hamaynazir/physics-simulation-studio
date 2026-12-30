@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU field lab · WebGPU pilot · Electromagnetic Theory Lab</title>
+<meta name="description" content="Stage 4 WebGPU pilot: a WGSL compute shader advects up to 65,536 field particles for four point charges, with WebGL2 and Canvas 2D fallbacks.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3fa8'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%237dd3fc'/%3E%3Cpath d='M45 19l8-6' stroke='%237dd3fc' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/gpu-pilot.css">
+<script type="module" src="js/studio/gpu-pilot.js"></script>
+</head>
+<body>
+<header class="gp-bar">
+  <a class="gp-back" href="index.html#/chapters"><span aria-hidden="true">←</span> Electromagnetic Theory Lab</a>
+  <span class="gp-tag">Stage 4 · GPU pilot</span>
+</header>
+
+<main class="gp-main">
+  <section class="gp-head">
+    <p class="gp-kicker">Electrostatic field lab</p>
+    <h1>Field-particle flow on WebGPU</h1>
+    <p class="gp-lead">Test particles stream along the electric field of four point charges. On WebGPU a WGSL compute shader integrates every particle inside a storage buffer and a second pipeline paints the potential background. If WebGPU is unavailable, the same lab runs on WebGL2 or Canvas 2D.</p>
+  </section>
+
+  <section class="gp-card" aria-label="Field-particle visualisation">
+    <div class="gp-figure-head">
+      <span>Field-particle view</span>
+      <span class="gp-badge" id="gpuBackend">starting…</span>
+    </div>
+    <div class="gp-canvas-wrap">
+      <canvas id="gpuCanvas" width="960" height="540" role="img" aria-label="Animated particle flow along the electric field lines of point charges; positive charges glow rose, negative charges glow blue."></canvas>
+    </div>
+    <div class="gp-figure-foot">
+      <p class="gp-adapter" id="gpuAdapter">Detecting graphics backend…</p>
+      <p class="gp-note" id="gpuNote"></p>
+    </div>
+  </section>
+
+  <section class="gp-grid">
+    <div class="gp-panel">
+      <h2>Field configuration</h2>
+      <div class="gp-chips" id="gpuPresets" role="group" aria-label="Charge configuration"></div>
+      <div class="gp-field">
+        <label for="gpuSpeed">Flow speed</label>
+        <input type="range" id="gpuSpeed" min="0.25" max="3" step="0.05" value="1" aria-describedby="gpuSpeedOut">
+        <output id="gpuSpeedOut" for="gpuSpeed">1.00×</output>
+      </div>
+      <div class="gp-field">
+        <label for="gpuCount">Particles</label>
+        <select id="gpuCount">
+          <option value="8192">8,192</option>
+          <option value="32768" selected>32,768</option>
+          <option value="65536">65,536</option>
+        </select>
+        <button type="button" class="gp-btn" id="gpuPause" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+    <div class="gp-panel gp-stats">
+      <h2>Live measurements</h2>
+      <dl>
+        <div><dt>Frame rate</dt><dd><span id="gpuFps">–</span> fps</dd></div>
+        <div><dt>Frame interval</dt><dd><span id="gpuFrame">–</span> ms</dd></div>
+        <div><dt>CPU submit / draw</dt><dd><span id="gpuWork">–</span> ms</dd></div>
+        <div><dt>Particles</dt><dd><span id="gpuCountLabel">32,768</span></dd></div>
+      </dl>
+      <p class="gp-hint">The lab only changes how the field is drawn; the field itself is the superposition <em>E</em> = Σ k q<sub>i</sub> (<em>r</em> − <em>r</em><sub>i</sub>) / |<em>r</em> − <em>r</em><sub>i</sub>|³ with softening 0.05 in the same units, integrated by midpoint steps with respawn near positive charges.</p>
+    </div>
+  </section>
+
+  <p class="gp-foot">This page is the Stage 4 WebGPU evaluation pilot. It is fully offline, depends on no external libraries, and exposes <code>window.__gpuPilot.bench(ms)</code> so the headed RTX benchmark can measure real frame pacing on each backend. The 111 studio simulations do not require WebGPU; they keep the Canvas 2D baseline plus the Three.js 3-D pilots.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* Focused interface edit: white shell, chapter entry and stage-first workspace.
+   Loaded after Stage 4; simulation drawing and GPU assets are unchanged. */
+:root {
+  --bg: #fff;
+  --panel: #fff;
+  --panel-soft: #f2f5f5;
+  --paper: #fff;
+  --paper-deep: #eef2f2;
+  --paper-2: #f8fafb;
+  --ink: #172b2a;
+  --ink-2: #314743;
+  --muted: #536461;
+  --faint: #647370;
+  --line: #d8e0df;
+  --line-2: #e9eeed;
+  --brand: #28665d;
+  --brand-2: #397c72;
+  --brand-soft: #e8f4f0;
+  --accent: #28665d;
+  --accent-soft: #e8f4f0;
+  --cover: #173731;
+  --cover-ink: #f7faf9;
+  --brass: #ad8750;
+  --sh-sm: 0 1px 3px rgba(24,48,43,.05);
+  --sh-md: 0 12px 32px -18px rgba(24,48,43,.22);
+}
+html, body { background: #fff; }
+.toolbar { background: rgba(255,255,255,.98); border-bottom-color: var(--line); box-shadow: none; }
+.sidebar { background: #f8faf9; border-right-color: var(--line); }
+.sidebar-head { border-bottom-color: var(--line); }
+.sidebar-chapters { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: .75rem; font-weight: 650; text-decoration: none; margin-bottom: 5px; }
+.sidebar-chapters::before { content: '←'; }
+.sidebar-chapters:hover { text-decoration: underline; }
+.side-section-btn:hover, .side-link:hover { background: #eaf2ef; }
+.side-link.is-active { background: #e9f4f0; }
+.view { background: #fff; padding: 25px clamp(18px,2.3vw,36px) 46px; }
+.gallery-page { margin-top: 0; }
+.chapter-library-back { display: inline-flex; gap: 7px; align-items: center; margin: 0 0 12px; font-size: .82rem; font-weight: 650; color: var(--accent); text-decoration: none; }
+.chapter-library-back::before { content: '←'; }
+.chapter-library-back:hover { text-decoration: underline; }
+
+/* A dedicated entry page. Existing chapter links open the legacy galleries. */
+[data-studio-route="chapters"] #sidebar,
+[data-studio-route="chapters"] #menuBtn,
+[data-studio-route="chapters"] #chapterSelect,
+[data-studio-route="chapters"] #searchWrap,
+[data-studio-route="chapters"] #homeBtn,
+[data-studio-route="chapters"] #prevSim,
+[data-studio-route="chapters"] #nextSim { display: none; }
+[data-studio-route="chapters"] .view { padding: clamp(28px,5vw,66px) clamp(18px,5vw,74px) 50px; }
+[data-studio-route="chapters"] .toolbar-actions { margin-left: auto; }
+.chapter-library { width: min(1120px,100%); margin: 0 auto; }
+.chapter-library-head { margin-bottom: 30px; }
+.chapter-library-kicker { margin: 0 0 10px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.chapter-library-head h1 { margin: 0; font: 500 clamp(2.15rem,4.2vw,3.6rem)/1.08 var(--serif); letter-spacing: -.035em; color: var(--ink); }
+.chapter-library-intro { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+.chapter-credits { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 22px; }
+.chapter-credits > div { display: grid; gap: 3px; }
+.chapter-credits > div > span { font-size: .71rem; color: var(--muted); font-weight: 650; }
+.chapter-credits a { color: var(--accent); font-weight: 650; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.chapter-credits a:hover { color: var(--ink); }
+.chapter-library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.chapter-choice { display: grid; grid-template-columns: minmax(128px,39%) minmax(0,1fr); min-height: 200px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.chapter-choice:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(24,48,43,.08); }
+.chapter-choice-art { background: #f4f7f6; border-right: 1px solid var(--line-2); display: grid; place-items: center; padding: 10px; overflow: hidden; }
+.chapter-choice-art img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 5px; }
+.chapter-choice-body { padding: 19px 18px 15px; display: flex; flex-direction: column; min-width: 0; }
+.chapter-choice-number { color: var(--accent); font-size: .71rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.chapter-choice h2 { margin: 6px 0; color: var(--ink); font: 600 clamp(1.2rem,2vw,1.55rem)/1.18 var(--serif); }
+.chapter-choice p { margin: 0 0 16px; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.chapter-choice-footer { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: .73rem; }
+.chapter-choice-action { display: inline-flex; gap: 3px; align-items: center; color: var(--accent); font-weight: 700; }
+.chapter-choice-action svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* Light chapter gallery; keep the actual gallery card/thumbnail APIs. */
+.gallery-head { background: #f6f9f8; color: var(--ink); border-color: var(--line); border-radius: 10px; grid-template-columns: 110px minmax(0,1fr) 246px; gap: 0 22px; }
+.gallery-plate { min-height: 174px; padding: 18px 14px; border-color: var(--line); color: var(--accent); }
+.plate-overline, .plate-no, .plate-caption { color: var(--accent); }
+.plate-caption { font-size: .55rem; overflow-wrap: anywhere; letter-spacing: .08em; }
+.plate-no { font-size: clamp(2.8rem,4.5vw,4rem); }
+.gallery-intro { padding: 20px 0 18px; }
+.gallery-head .eyebrow { color: var(--accent); margin-bottom: 8px; }
+.gallery-intro h1 { color: var(--ink); font-size: clamp(2rem,3vw,2.8rem); max-width: none; }
+.gallery-sub { color: var(--ink-2); font-size: .92rem; margin-top: 8px; }
+.gallery-ledger { color: var(--muted); margin-top: 10px; }
+.gallery-ledger span + span::before { background: var(--line); }
+.gallery-search { padding-bottom: 20px; }
+.gallery-search input { background: #fff; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; }
+.sim-card { background: #fff; border-color: var(--line); box-shadow: 0 2px 8px rgba(24,48,43,.045); }
+.card-thumb { background: #f5f8f7; }
+
+/* Simulation workbench: reduce the brief and expose live measurements next to
+   the figure on desktop. Existing inspector and responsive zoom remain intact. */
+.sim-header { margin-bottom: 10px; padding-bottom: 10px; gap: 10px 18px; }
+.sim-heading { max-width: none; flex-basis: 380px; }
+.sim-meta { margin-bottom: 4px; }
+.sim-title { font-size: clamp(1.48rem,2.1vw,2rem); max-width: none; text-wrap: wrap; line-height: 1.13; }
+.sim-concept { font: 400 .92rem/1.42 var(--sans); margin-top: 5px; max-width: 100ch; }
+.sim-howto { margin-top: 5px; font-size: .78rem; line-height: 1.4; border-left-color: var(--accent); }
+.sim-primary > .sim-tools { border-top-color: var(--line); background: #f8faf9; border-radius: 6px; border: 1px solid var(--line); padding-inline: 10px; }
+.tool-btn { min-height: 36px; }
+.sim-figure-bar { background: #f5f8f7; border-color: var(--line); color: var(--ink); border-radius: 8px 8px 0 0; }
+.fig-tag b, .fig-tag span, .fig-mode { color: var(--accent); }
+.sim-canvas-wrap { border-color: var(--line); background: #fff; box-shadow: 0 3px 12px rgba(24,48,43,.06); border-radius: 0 0 8px 8px; }
+.sim-control-dock { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 13px 14px; }
+.sim-results { border-color: var(--line); background: #fff; border-radius: 9px; }
+.cine-panel { background: #f8faf9; }
+.inspector { border-top-color: var(--accent); }
+@media (min-width: 1101px) {
+  .view { padding: 18px clamp(16px,1.7vw,28px) 34px; }
+  .sim-workbench:not(.has-inspector) .sim-primary { grid-template-columns: minmax(0,1fr) clamp(235px,22vw,294px); grid-template-areas: 'tools tools' 'stage dock' 'stage results'; grid-template-rows: auto auto 1fr; gap: 12px 16px; }
+  .sim-workbench:not(.has-inspector) .sim-controls { gap: 14px; }
+  .sim-workbench:not(.has-inspector) .readout-grid { grid-template-columns: minmax(0,1fr); }
+  .sim-workbench:not(.has-inspector) .sim-results .ro { padding-block: 7px; }
+}
+@media (max-width: 1100px) {
+  .gallery-head { grid-template-columns: 98px minmax(0,1fr); }
+  .gallery-intro { padding: 18px 18px 0 0; }
+  .gallery-search { padding: 14px 18px 18px 0; }
+  .gallery-search .search-ico { top: 34px; }
+}
+@media (max-width: 760px) {
+  .chapter-library-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .chapter-choice { min-height: 158px; grid-template-columns: minmax(100px,34%) minmax(0,1fr); }
+  .chapter-choice-body { padding: 13px 12px; }
+  .chapter-choice-art { padding: 6px; }
+  .chapter-library-head { margin-bottom: 22px; }
+  .view { padding: 16px 14px 30px; }
+  /* Match the horizontal 14 px view padding so the negative-margin chip strip cannot overflow. */
+  .group-tabs { width: calc(100% + 28px); margin-inline: -14px; padding-inline: 14px; }
+  .gallery-head { grid-template-columns: minmax(0,1fr); padding: 16px 14px; gap: 0; }
+  .gallery-plate { display: none; }
+  .gallery-intro { grid-column: 1; padding: 0; }
+  .gallery-search { grid-column: 1; padding: 12px 0 0; }
+  .gallery-search .search-ico { top: 25px; left: 12px; }
+  .sim-title { font-size: clamp(1.3rem,5.5vw,1.7rem); }
+  .sim-concept { font-size: .84rem; }
+  .sim-header { gap: 9px; }
+  .sim-primary > .sim-tools { padding-inline: 8px; }
+  .tool-btn { min-height: 40px; }
+}
+@media (max-width: 360px) {
+  .chapter-choice { grid-template-columns: minmax(80px,30%) minmax(0,1fr); min-height: 0; }
+  .chapter-choice-body { padding: 11px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .chapter-choice { transition: none; } }

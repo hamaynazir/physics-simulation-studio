@@ -1,0 +1,62 @@
+/* ============================================================================
+   Stage 4 — cinematic layer: Cycles studio-render panel (still + orbit clip),
+   tier trims, GPU-lab link in the sidebar footer. Loaded after studio-stage3.css.
+   ============================================================================ */
+
+/* ---- sidebar foot: GPU field lab link ---- */
+.sidebar-foot .gpu-lab-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px; padding: 7px 10px; width: 100%;
+  border: 1px solid var(--line, #d9d3c6); border-radius: 8px;
+  font-size: 12.5px; font-weight: 600; text-decoration: none; color: inherit;
+  background: transparent; text-align: left;
+}
+.sidebar-foot .gpu-lab-link::after { content: '↗'; font-weight: 700; opacity: .7; }
+.sidebar-foot .gpu-lab-link:hover { border-color: currentColor; }
+.sidebar-foot .gpu-lab-link:focus-visible { outline: 2px solid var(--accent, #b4532a); outline-offset: 2px; }
+
+/* ---- studio render panel (closed <details> under the plate) ---- */
+.cine-panel {
+  margin: 10px 0 0; border: 1px solid var(--line, #d9d3c6); border-radius: 12px;
+  background: var(--paper-2, #faf8f3); overflow: hidden;
+}
+.cine-panel > summary {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px; cursor: pointer; list-style: none; min-height: 40px;
+}
+.cine-panel > summary::-webkit-details-marker { display: none; }
+.cine-panel > summary::before {
+  content: '▸'; font-size: 11px; line-height: 1; color: var(--accent, #b4532a);
+  transition: transform .15s ease; transform-origin: 50% 50%;
+}
+.cine-panel[open] > summary::before { transform: rotate(90deg); }
+.cine-panel > summary:focus-visible { outline: 2px solid var(--accent, #b4532a); outline-offset: -2px; }
+.cine-kicker {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent, #b4532a); white-space: nowrap;
+}
+.cine-title { font-weight: 600; font-size: 13.5px; }
+.cine-meta { margin-left: auto; font-size: 11.5px; color: var(--ink-2, #43544e); white-space: nowrap; }
+.cine-body {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px;
+  padding: 2px 14px 14px; border-top: 1px solid var(--line, #d9d3c6);
+}
+.cine-body figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.cine-body img, .cine-body video {
+  display: block; width: 100%; height: auto; border-radius: 8px; background: #0b1220;
+  aspect-ratio: 16 / 9; object-fit: cover;
+}
+.cine-body figcaption { font-size: 11.5px; line-height: 1.4; color: var(--ink-2, #43544e); }
+
+/* Quality-tier trims: keep the still at every tier; the clip is hidden on the
+   lowest tier (auto-downgraded slow devices) to protect frame pacing. */
+[data-quality-tier="low"] .cine-clip { display: none; }
+[data-quality-tier="low"] .cine-body { grid-template-columns: 1fr; }
+
+@media (max-width: 760px) {
+  .cine-body { grid-template-columns: 1fr; }
+  .cine-meta { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-panel > summary::before { transition: none; }
+}
