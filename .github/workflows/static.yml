@@ -26,8 +26,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Download and verify release
         run: |
-          curl --fail --location --retry 3 --output release.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v1.3.0/electromagnetic-theory-lab-v1.3.0.zip
-          echo "bdd303f1e4a91c3607d093c8dc176b67f70de1105ab553b22cf1c96636204fd1  release.zip" | sha256sum --check
+          curl --fail --location --retry 3 --output release.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v1.3.1/electromagnetic-theory-lab-v1.3.1.zip
+          echo "19c69bcaedc89a557577347782383c7eada564d7a2d6df838a38c57853b608e4  release.zip" | sha256sum --check
           mkdir -p site
           unzip -q release.zip -d site
           test -f site/index.html
