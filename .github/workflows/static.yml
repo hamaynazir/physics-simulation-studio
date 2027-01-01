@@ -26,16 +26,21 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Download and verify release
         run: |
-          curl --fail --location --retry 3 --output release.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v1.1.0/electromagnetic-theory-lab-v1.1.0.zip
-          echo "09be6e114ce39490a9874091201efb4f4c5b5bb4096c1251051cfe2d9a9bb497  release.zip" | sha256sum --check
+          curl --fail --location --retry 3 --output release.zip https://github.com/hamaynazir/physics-simulation-studio/releases/download/v1.2.0/electromagnetic-theory-lab-v1.2.0.zip
+          echo "e2489d7f708b272a1655cde1a9402f275356baad1fbff30436b3257e283fe436  release.zip" | sha256sum --check
           mkdir -p site
           unzip -q release.zip -d site
           test -f site/index.html
           test -f site/gpu-pilot.html
           test -f site/about.html
           test "$(find site/assets/covers -type f -name '*.jpg' | wc -l)" -eq 4
-          test "$(find site -type f | wc -l)" -eq 295
+          test "$(find site -type f | wc -l)" -eq 300
           test -f site/css/studio-interface.css
+          test -f site/css/studio-cinematic.css
+          test -f site/js/studio/theme.js
+          test -f site/js/studio/cinematic.js
+          test -f site/js/studio/chapter-covers.js
+          test -f site/assets/covers/uos-logo.png
           test ! -d site/vendor/pdfjs
           grep -q '<title>Electromagnetic Theory Lab</title>' site/index.html
           grep -q 'GPU field lab' site/gpu-pilot.html
